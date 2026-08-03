@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Aya ♡</title>
+    <!-- خطوط عربية وإنجليزية أنيقة -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Dancing+Script:wght@600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background: radial-gradient(ellipse at top, #1A0B2E 0%, #0D0518 60%, #05020C 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* زر الموسيقى */
+        .music-btn {
+            position: fixed;
+            top: 25px;
+            left: 25px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* الهلال في الأعلى */
+        .crescent-moon {
+            position: absolute;
+            top: 40px;
+            right: 7%;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            box-shadow: -15px 10px 0 2px rgba(255, 245, 210, 0.95);
+            filter: drop-shadow(0 0 20px rgba(255, 245, 210, 0.5));
+            transform: rotate(-15deg);
+        }
+
+        /* نجوم الخلفية والشهب */
+        .stars-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star-twinkle {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        .shooting-star {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(-45deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+            filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+            animation: tail 3s ease-in-out infinite, shooting 3s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes tail {
+            0% { width: 0; }
+            30% { width: 100px; }
+            100% { width: 0; }
+        }
+
+        @keyframes shooting {
+            0% { transform: translateX(0) translateY(0) rotate(-35deg); opacity: 1; }
+            100% { transform: translateX(-500px) translateY(350px) rotate(-35deg); opacity: 0; }
+        }
+
+        /* الحاوية الرئيسية */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 50px;
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 45px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #F3E8FF;
+            text-shadow: 0 0 15px rgba(243, 232, 255, 0.6);
+        }
+
+        .header-subtitle {
+            font-size: 15px;
+            color: #D8B4FE;
+            margin-top: 8px;
+            opacity: 0.85;
+            font-weight: 400;
+        }
+
+        /* زر النجمة */
+        .star-wrapper {
+            margin-top: 60px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.4s ease;
+        }
+
+        .star-wrapper:hover {
+            transform: scale(1.08);
+        }
+
+        .glowing-star {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: drop-shadow(0 0 25px rgba(255, 230, 120, 0.9));
+            animation: floatStar 4s infinite ease-in-out;
+        }
+
+        .star-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .star-text {
+            position: absolute;
+            font-family: 'Dancing Script', cursive;
+            font-size: 36px;
+            font-weight: bold;
+            color: #2D1436;
+            top: 47%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .arrow-guide {
+            margin-top: 15px;
+        }
+
+        .click-hint {
+            font-size: 14px;
+            color: #E9D5FF;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        /* بطاقة الرسالة الزجاجية */
+        .message-card {
+            display: none;
+            margin-top: 40px;
+            background: rgba(35, 16, 54, 0.55);
+            border: 1px solid rgba(216, 180, 254, 0.3);
+            backdrop-filter: blur(16px);
+            border-radius: 20px;
+            padding: 35px 30px;
+            width: 90%;
+            max-width: 420px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(216, 180, 254, 0.1);
+            animation: cardAppear 1s forwards ease-out;
+        }
+
+        .card-heart {
+            font-size: 22px;
+            color: #F472B6;
+            margin-bottom: 15px;
+        }
+
+        .card-text {
+            font-family: 'Amiri', serif;
+            font-size: 21px;
+            line-height: 2;
+            color: #FDF4FF;
+            text-shadow: 0 0 10px rgba(253, 244, 255, 0.3);
+        }
+
+        .card-date {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #A78BFA;
+            letter-spacing: 2px;
+        }
+
+        /* الغيوم في الأسفل */
+        .clouds-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 250px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .cloud {
+            position: absolute;
+            bottom: -50px;
+            width: 120%;
+            height: 200px;
+            background: radial-gradient(ellipse at center, rgba(147, 51, 234, 0.35) 0%, rgba(88, 28, 135, 0) 70%);
+            filter: blur(40px);
+        }
+
+        .cloud-1 { left: -10%; animation: floatCloud 8s infinite alternate ease-in-out; }
+        .cloud-2 { right: -10%; animation: floatCloud 12s infinite alternate ease-in-out 2s; }
+
+        /* الأنيميشن */
+        @keyframes floatStar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes floatCloud {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        @keyframes cardAppear {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- زر الموسيقى -->
+    <button class="music-btn" id="musicBtn" title="تشغيل / إيقاف الموسيقى">
+        <span id="musicIcon">🎵</span>
+    </button>
+    <audio id="pianoAudio" src="https://assets.mixkit.co/active_storage/sfx/2874/2874-preview.mp3" loop></audio>
+
+    <!-- الهلال في الأعلى -->
+    <div class="crescent-moon"></div>
+
+    <!-- نجوم وشهب الخلفية -->
+    <div class="stars-bg" id="starsBg"></div>
+
+    <div class="main-container">
+        <!-- العنوان العلوي -->
+        <h1 class="header-title">For You ♡</h1>
+        <p class="header-subtitle">في كل مرة تفتحين هذه الصفحة، ستجدين رسالة جديدة لك.</p>
+
+        <!-- النجمة الذهبية المفصلة -->
+        <div class="star-wrapper" id="starBtn">
+            <div class="glowing-star">
+                <svg viewBox="0 0 512 512" class="star-svg">
+                    <path fill="#FFF275" d="M256 38.008l63.044 146.401 158.756 14.162-119.537 104.99 34.628 155.842L256 376.536 119.109 459.403l34.628-155.842L34.2 198.571l158.756-14.162z"/>
+                </svg>
+                <span class="star-text">Aya</span>
+            </div>
+            <!-- السهم المنحني والدليل -->
+            <div class="arrow-guide">
+                <svg width="30" height="40" viewBox="0 0 50 60">
+                    <path d="M 25 5 Q 40 25 15 45" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-dasharray="4,4" />
+                    <polyline points="10,38 15,45 22,40" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+                </svg>
+            </div>
+            <p class="click-hint">اضغطي على النجمة</p>
+        </div>
+
+        <!-- بطاقة الرسالة الأنيقة -->
+        <div class="message-card" id="messageCard">
+            <div class="card-heart">♡</div>
+            <p class="card-text">
+                كل مرة أنظر إلى السماء،<br>
+                أبحث عن أكثر نجمة تلمع…<br>
+                فأجد أنها أشبه بكِ؛<br>
+                شكراً لوجودك في عالمي ♡
+            </p>
+            <div class="card-date">✦ 16 مايو 2026 ✦</div>
+        </div>
+    </div>
+
+    <!-- الغيوم السفلية الساحرة -->
+    <div class="clouds-container">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+    </div>
+
+    <script>
+        const starBtn = document.getElementById('starBtn');
+        const messageCard = document.getElementById('messageCard');
+        const musicBtn = document.getElementById('musicBtn');
+        const pianoAudio = document.getElementById('pianoAudio');
+        const starsBg = document.getElementById('starsBg');
+        let isPlaying = false;
+
+        // توليد نجوم وشهب الخلفية تلقائياً
+        function generateSky() {
+            for (let i = 0; i < 80; i++) {
+                const star = document.createElement('div');
+                star.className = 'star-twinkle';
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                starsBg.appendChild(star);
+            }
+
+            for (let i = 0; i < 3; i++) {
+                const shootingStar = document.createElement('div');
+                shootingStar.className = 'shooting-star';
+                shootingStar.style.top = `${Math.random() * 50}%`;
+                shootingStar.style.right = `${Math.random() * 40}%`;
+                shootingStar.style.animationDelay = `${i * 4 + Math.random() * 2}s`;
+                starsBg.appendChild(shootingStar);
+            }
+        }
+
+        generateSky();
+
+        // التحكم بالموسيقى
+        musicBtn.addEventListener('click', toggleMusic);
+
+        function toggleMusic() {
+            if (isPlaying) {
+                pianoAudio.pause();
+                musicBtn.innerHTML = '🎵';
+            } else {
+                pianoAudio.play().catch(() => {});
+                musicBtn.innerHTML = '🔊';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // التفاعل عند الضغط على النجمة
+        starBtn.addEventListener('click', () => {
+            if (!isPlaying) {
+                toggleMusic();
+            }
+
+            starBtn.style.transition = 'all 0.6s ease';
+            starBtn.style.opacity = '0';
+            starBtn.style.transform = 'scale(0.5)';
+
+            setTimeout(() => {
+                starBtn.style.display = 'none';
+                messageCard.style.display = 'block';
+            }, 600);
+        });
+    </script>
+</body>
+</html>
